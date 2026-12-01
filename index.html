@@ -186,7 +186,22 @@ body { background: #0d1117; }
 <h4>Limitations</h4>
 <p>24 tasks (4 per category), so intervals are about 15 to 25 points either side. One deterministic run per task, one minimal regex-based harness, strict exact-match scoring, tiny quantized CPU models. Nothing here transfers to frontier models; the point is to measure the small-model regime honestly.</p>
 </div>
-<ul class="pf-tags"><li>Tool use</li><li>Agents</li><li>Error recovery</li><li>Honesty under missing data</li><li>Prompt sensitivity</li></ul></article></section>
+<ul class="pf-tags"><li>Tool use</li><li>Agents</li><li>Error recovery</li><li>Honesty under missing data</li><li>Prompt sensitivity</li></ul></article>
+<article class="pf-card pf-case"><div class="pf-card-head"><h3>Can a small LoRA fine-tune teach a 0.5B model to use tools?</h3><p>Qwen2.5-0.5B-Instruct, 240 synthetic examples, trained on a CPU · <a href="https://github.com/evanward1/tool-use-lora">code, results and write-up on GitHub</a></p></div>
+<div class="pf-story">
+<h4>Research question</h4>
+<p>In the benchmark above, the 0.5B model never called a tool. Is that a capability gap or mostly a protocol gap? How much does a tiny, cheap fine-tune close?</p>
+<h4>Setup</h4>
+<p>LoRA (rank 16, 8.8M trainable parameters) on Qwen2.5-0.5B-Instruct, trained for 30 steps on 240 synthetic tool-use episodes over an invented knowledge base: calculation, lookup, multi-step, retry after a tool error, NOT_FOUND on missing data, and no-tool questions. About 20 minutes on 2 CPU cores. Evaluated with the same harness as the benchmark on 60 tasks: the 24 original ones plus 36 generated from entities the model never saw. I re-ran the untuned model in the same setup so the comparison is like for like.</p>
+<div class="pf-table-wrap"><table class="pf-table"><tr><th>Model</th><th>Original 24</th><th>Held-out 36</th><th>All 60 [95% CI]</th><th>Tool calls made</th><th>Retries after a failed call</th></tr>
+<tr><td>Qwen2.5-0.5B, untuned</td><td>5/24</td><td>6/36</td><td>18.3% [10.0, 28.3]</td><td>0</td><td>0/10</td></tr>
+<tr><td>Qwen2.5-0.5B + LoRA</td><td>22/24</td><td>32/36</td><td>90.0% [81.7, 96.7]</td><td>79</td><td>10/10</td></tr></table></div>
+<h4>What I found</h4>
+<p>Most of the gap was protocol, not capability: the tuned model calls tools when it should, retries after a transient error, says NOT_FOUND when data is missing, and never calls a tool on a no-tool question. What did not improve is reasoning. The six remaining failures include dropping a quantity from a multiplication, looking up a malformed key, answering NOT_FOUND after a successful retry, and two plain trivia errors.</p>
+<h4>Limitations</h4>
+<p>60 tasks, one training run, one seed. The 36 held-out tasks use new entities but the same generator templates as training, so the original 24 are the stronger test. The untuned baseline here (bf16, Hugging Face) is not comparable to the quantized llama.cpp table above. It shows a protocol was learned over two toy tools, nothing about real tools or larger models. The trained weights are not published; the repo retrains them in about 20 minutes.</p>
+</div>
+<ul class="pf-tags"><li>LoRA fine-tuning</li><li>Tool use</li><li>CPU training</li><li>Held-out evaluation</li><li>Honest limits</li></ul></article></section>
 
 <section><h2><span>04</span> Human-in-the-loop work</h2>
 <article class="pf-card"><div class="pf-story">
