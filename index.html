@@ -52,13 +52,19 @@ body { background: #0d1117; }
 .pf-arc b { color: var(--ink); }
 .pf-hero-note { color: var(--mute); max-width: 720px; font-size: 17px; margin: 0 0 16px; }
 @media (max-width: 640px) { .pf-case { padding: 20px; } .pf-case h3 { font-size: 21px; } .pf-story p, .pf-arc p { font-size: 16px; } }
+.pf-table { width: 100%; border-collapse: collapse; margin: 8px 0 16px; font-size: 14px; }
+.pf-table th, .pf-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.pf-table th { color: var(--mute); font-weight: 600; }
+.pf-table-wrap { overflow-x: auto; }
+.pf a { color: var(--acc); }
 </style></head><body><main class="pf">
 <header class="pf-hero"><p class="pf-kicker">AI evaluations / alignment / applied ML research</p><h1>Evan Ward</h1>
 <p class="pf-lede">AI Evaluations &amp; Alignment | Software Engineer | Applied ML Research</p>
 <p class="pf-hero-note">My work focuses on evaluating and improving frontier AI systems through human feedback, agentic benchmarks, post-training workflows, and applied machine learning.</p>
 <p class="pf-hero-note">My background spans software engineering at Google, frontier model evaluation at Meta TBD Labs, agentic AI benchmarking at Mercor, and AI capability development at Hugo.</p>
 <p class="pf-hero-note">My research interests include scalable oversight, reward hacking, model reasoning, agent reliability, and evaluation methodologies that improve AI safety and performance. Based in New York.</p>
-<ul class="pf-nav"><li><a href="#research">Research interests</a></li><li><a href="#work">Selected work</a></li><li><a href="#experience">Experience</a></li><li><a href="#stack">Stack</a></li></ul></header>
+<p class="pf-hero-note">I also run these programs end to end: I have directed an 800+ person expert workforce at Meta and 200+ technical experts at Mercor, and at Hugo Technologies I scope and deliver human-data and evaluation programs for customers, working across engineering, research, operations and customer leadership.</p>
+<ul class="pf-nav"><li><a href="#research">Research interests</a></li><li><a href="#work">Selected work</a></li><li><a href="#projects">Projects</a></li><li><a href="#experience">Experience</a></li><li><a href="#stack">Stack</a></li></ul></header>
 
 <section id="research"><h2><span>01</span> Research interests</h2>
 <article class="pf-card"><div class="pf-story">
@@ -110,14 +116,51 @@ body { background: #0d1117; }
 </div>
 <ul class="pf-tags"><li>Agent evals</li><li>RL environments</li><li>Verifiers</li><li>Reward signal</li><li>Reproducibility</li><li>Human-in-the-loop</li></ul></article></section>
 
-<section><h2><span>03</span> Human-in-the-loop work</h2>
+
+<section id="projects"><h2><span>03</span> Projects I built and ran</h2>
+<article class="pf-card pf-case"><div class="pf-card-head"><h3>Evaluation harness for open-weight LLMs</h3><p>Python, llama.cpp, three open-weight models · <a href="https://github.com/evanward1/llm-eval-harness">code, results and write-up on GitHub</a></p></div>
+<div class="pf-story">
+<h4>Research question</h4>
+<p>How much does a small model's score depend on things that should not matter, like the order of the answer options, and how do three small open-weight models compare on reasoning and instruction following?</p>
+<h4>Setup</h4>
+<p>Zero-shot ARC-Challenge multiple choice (150 test items), each item asked under all 4 rotations of its options, plus IFEval-lite, a set of 40 prompts with 10 programmatically checkable constraints. Models were Qwen2.5-0.5B, Llama-3.2-1B and Qwen2.5-1.5B (4-bit quantized, CPU). Intervals are 95% bootstrap CIs.</p>
+<div class="pf-table-wrap"><table class="pf-table"><tr><th>Model</th><th>ARC-C accuracy</th><th>Same answer under all 4 option rotations</th><th>IFEval-lite pass</th></tr>
+<tr><td>Qwen2.5-1.5B</td><td>76.7% [69.3, 83.3]</td><td>70.0%</td><td>72.5% [57.5, 85.0]</td></tr>
+<tr><td>Llama-3.2-1B</td><td>54.0% [45.3, 61.3]</td><td>44.7%</td><td>67.5% [52.5, 82.5]</td></tr>
+<tr><td>Qwen2.5-0.5B</td><td>50.0% [42.0, 57.3]</td><td>38.7%</td><td>52.5% [37.5, 67.5]</td></tr></table></div>
+<h4>What I found</h4>
+<p>The 1.5B model is clearly better and far more stable. The two smaller models change their answer when only the option order changes in more than half of the items, and Qwen2.5-0.5B puts 35% of its answers on option B. The IFEval-lite differences are within the noise at 40 prompts.</p>
+<h4>Limitations</h4>
+<p>Small samples, one run, zero-shot plain prompts, quantized sub-2B models and my own IFEval-lite checks, so these are not leaderboard numbers.</p>
+</div>
+<ul class="pf-tags"><li>Python</li><li>llama.cpp</li><li>Bootstrap CIs</li><li>Robustness</li><li>Instruction following</li></ul></article>
+
+<article class="pf-card pf-case"><div class="pf-card-head"><h3>Human vs. LLM-as-a-judge: agreement and bias</h3><p>MT-Bench human judgments, three small judges · <a href="https://github.com/evanward1/llm-judge-bias-study">code, results and write-up on GitHub</a></p></div>
+<div class="pf-story">
+<h4>Research question</h4>
+<p>How well do small open-weight judges agree with human preferences on pairwise answers, and do they show position bias or verbosity bias?</p>
+<h4>Setup</h4>
+<p>120 pairs sampled from the lmsys MT-Bench human judgments (turn 1, human majority label), each judged in both answer orders by three judges. I measured agreement with humans, position bias, swap consistency and length bias.</p>
+<div class="pf-table-wrap"><table class="pf-table"><tr><th>Judge</th><th>Agreement with humans</th><th>Same verdict after swapping order</th><th>Picks the longer answer</th></tr>
+<tr><td>Qwen2.5-1.5B</td><td>65.0% [56.7, 73.3]</td><td>61.7%</td><td>67.5%</td></tr>
+<tr><td>Llama-3.2-1B</td><td>59.2% [50.8, 67.5]</td><td>26.7%</td><td>68.3%</td></tr>
+<tr><td>Qwen2.5-0.5B</td><td>50.0% [41.7, 59.2]</td><td>5.0%</td><td>40.8%</td></tr>
+<tr><td>Always pick the longer answer</td><td>69.2%</td><td></td><td>100%</td></tr></table></div>
+<h4>What I found</h4>
+<p>Only the 1.5B judge is clearly above chance, and it is still below the 81.5% agreement the dataset's GPT-4 judgments reach on the 54 overlapping pairs. The 0.5B judge almost always picks whichever answer comes second, so it is mostly slot preference. The two better judges track answer length (Spearman about 0.55), and in this sample a pure longer-answer rule agrees with humans more often than any of them, so their agreement cannot be separated from a length heuristic.</p>
+<h4>Limitations</h4>
+<p>120 pairs, so intervals are about 8 points either side. One fixed prompt, no length-controlled analysis, quantized sub-2B judges.</p>
+</div>
+<ul class="pf-tags"><li>LLM-as-judge</li><li>Position bias</li><li>Verbosity bias</li><li>Inter-rater agreement</li><li>Scalable oversight</li></ul></article></section>
+
+<section><h2><span>04</span> Human-in-the-loop work</h2>
 <article class="pf-card"><div class="pf-story">
 <p>Across Meta, Mercor and Hugo Technologies, the common thread is people. I have directed an 800+ person expert workforce at Meta and 200+ technical experts at Mercor, and I design workflows for a global expert workforce at Hugo Technologies.</p>
 <p>Three habits carry through all of it. I calibrate reviewers so expert judgments stay comparable across people and over time. I set QC standards for human-generated evaluation data: rubric consistency, schema and semantic validation, metadata quality and failure analysis. And I diagnose where feedback fails the model: inconsistent expert grading, vague rubrics, noisy judges, and verifiers that mark correct work wrong.</p>
 </div>
 <ul class="pf-tags"><li>Expert workforce</li><li>Annotation</li><li>RLHF data</li><li>Reviewer calibration</li><li>QA gates</li><li>Rubric design</li></ul></article></section>
 
-<section><h2><span>04</span> Failure modes I look for</h2><pre class="pf-code">checks = [
+<section><h2><span>05</span> Failure modes I look for</h2><pre class="pf-code">checks = [
   &quot;prompt leakage&quot;,
   &quot;brittle exact-match grading&quot;,
   &quot;noisy LLM judges&quot;,
@@ -126,13 +169,14 @@ body { background: #0d1117; }
   &quot;unfair verifiers&quot;,
 ]</pre></section>
 
-<section id="experience"><h2><span>05</span> Experience</h2><div class="pf-arc">
+<section id="experience"><h2><span>06</span> Experience</h2><div class="pf-arc">
 <p>How I got here, with the technical and research work first.</p>
+<p><b>Program and delivery leadership.</b> At Meta I directed an 800+ person expert workforce, and at Mercor 200+ technical experts, setting reviewer calibration and QC standards for human-generated evaluation data: rubric consistency, schema and semantic validation, metadata quality and failure analysis. At Hugo Technologies I design workflows for a global expert workforce and own AI services opportunities from the first conversation through proposal, pricing and close, scoping delivery across human data, annotation, evaluation and prompt engineering. Earlier I led a 3-engineer team at Google and advised CEOs, CTOs and CPOs at Artium AI on product execution and AI-enabled delivery.</p>
 <p><b>Google: hands-on software engineering and production infrastructure.</b> From 2015 to 2020 I was a Product Manager and Senior Software Engineer at Google, building and launching production software across Google Reserve, Cloud and Workspace, and Maps. Daily bookings on Reserve scaled from 50K to 1M+. I led a 3-engineer team and built analytics and experimentation frameworks used by 300+ engineers.</p>
 <p><b>Frontier evaluation and agentic benchmarks.</b> Since 2025 my work has been AI evaluation and human data: frontier model evaluation, multimodal evaluation and expert feedback calibration at Meta TBD Labs, agentic benchmarks and reviewer quality at Mercor, and post-training workflows and evaluation methodology at Hugo Technologies. I still write Python and SQL for dataset validation and quality control.</p>
 <p><b>Business and cross-disciplinary work, kept secondary.</b> I went to Harvard Business School (MBA, 2024) and worked on the business side of technology. At Morpheus Ventures (2021 to 2022) I led sourcing, diligence, fundraising and portfolio support, and managed $600M+ in fund, investment, LP and portfolio data. At Artium AI (2023) I advised CEOs, CTOs and CPOs on product execution and AI-enabled delivery, and built an OpenAI and Pinecone assistant in Python and React. At Umoja Labs (2024 to 2025) I was Head of Business Development, driving AI product, partnership and ecosystem strategy alongside the CEO and launching UmoAI, which increased user engagement by 180%.</p>
 <p><b>Foundations.</b> B.S.E. in Computer Science from the University of Michigan (2015), and the Harvard MBA.</p>
 </div></section>
 
-<section id="stack"><h2><span>06</span> Stack</h2><div class="pf-stack"><div><b>Languages</b><span>Python, SQL, TypeScript, JavaScript, Java, Go, C++</span></div><div><b>LLM tooling</b><span>OpenAI API, Pinecone, structured outputs, LLM-as-judge</span></div><div><b>Human data</b><span>Expert workforce management, reviewer calibration, annotation workflows, QA gates, vendor and workforce management</span></div><div><b>Eval practice</b><span>Rubric design, verifier and reward signal quality, failure analysis</span></div><div><b>Data quality</b><span>Schema and semantic validation, QC standards, metadata quality, RLHF data operations</span></div></div></section>
+<section id="stack"><h2><span>07</span> Stack</h2><div class="pf-stack"><div><b>Languages</b><span>Python, SQL, TypeScript, JavaScript, Java, Go, C++</span></div><div><b>LLM tooling</b><span>OpenAI API, Pinecone, structured outputs, LLM-as-judge</span></div><div><b>Human data</b><span>Expert workforce management, reviewer calibration, annotation workflows, QA gates, vendor and workforce management</span></div><div><b>Eval practice</b><span>Rubric design, verifier and reward signal quality, failure analysis</span></div><div><b>Data quality</b><span>Schema and semantic validation, QC standards, metadata quality, RLHF data operations</span></div></div></section>
 </main></body></html>
