@@ -1,0 +1,130 @@
+<!doctype html><html lang="en"><head><title>Evan Ward | Applied AI, Customer Programs, Evaluation</title><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>html, body, #root { margin: 0; min-height: 100%; }
+body { background: #0d1117; }
+.pf { --bg:#0d1117; --panel:#161b22; --line:#30363d; --ink:#e6edf3; --mute:#8b949e; --acc:#7ee787;
+  background: var(--bg); color: var(--ink); font-family: ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  max-width: 880px; margin: 0 auto; padding: 48px 20px 64px; line-height: 1.55; box-sizing: border-box; }
+.pf * { box-sizing: border-box; }
+.pf-kicker { font-family: ui-monospace, Menlo, Consolas, monospace; color: var(--acc); font-size: 13px; margin: 0 0 12px; }
+.pf h1 { font-size: 44px; line-height: 1.1; margin: 0 0 16px; font-weight: 700; letter-spacing: -0.02em; }
+.pf-lede { color: var(--mute); font-size: 18px; max-width: 640px; margin: 0 0 28px; }
+.pf-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.pf-stats div { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
+.pf-stats b { display: block; font-size: 28px; font-family: ui-monospace, Menlo, Consolas, monospace; color: var(--acc); }
+.pf-stats span { color: var(--mute); font-size: 13px; }
+.pf section { margin-top: 56px; }
+.pf h2 { font-size: 22px; margin: 0 0 20px; font-weight: 600; }
+.pf h2 span { font-family: ui-monospace, Menlo, Consolas, monospace; color: var(--acc); font-size: 14px; margin-right: 10px; }
+.pf-card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 22px; margin-bottom: 16px; }
+.pf-card h3 { margin: 0; font-size: 19px; }
+.pf-card-head p { margin: 4px 0 16px; color: var(--mute); font-size: 14px; }
+.pf-card dl { margin: 0; display: grid; grid-template-columns: 90px 1fr; gap: 10px 16px; }
+.pf-card dt { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; text-transform: uppercase; color: var(--mute); padding-top: 3px; }
+.pf-card dd { margin: 0; }
+.pf-card dd ul { margin: 0; padding-left: 18px; }
+.pf-card dd li { margin-bottom: 4px; }
+.pf-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 18px 0 0; }
+.pf-tags li { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; color: var(--acc); border: 1px solid #2b4a33; background: #12261a; border-radius: 999px; padding: 3px 10px; }
+.pf-code { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px; margin: 0; overflow-x: auto; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; color: var(--ink); }
+.pf-stack { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.pf-stack div { background: var(--panel); padding: 14px 18px; display: grid; grid-template-columns: 180px 1fr; gap: 16px; }
+.pf-stack b { font-weight: 600; }
+.pf-stack span { color: var(--mute); }
+.pf-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; padding: 0; list-style: none; }
+.pf-nav a { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; color: var(--acc); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; }
+.pf-nav a:hover { border-color: var(--acc); }
+@media (max-width: 640px) {
+  .pf { padding: 32px 16px 48px; }
+  .pf h1 { font-size: 34px; }
+  .pf-stats { grid-template-columns: 1fr; }
+  .pf-card dl { grid-template-columns: 1fr; gap: 2px; }
+  .pf-card dd { margin-bottom: 10px; }
+  .pf-stack div { grid-template-columns: 1fr; gap: 4px; }
+}
+
+.pf-story { max-width: 720px; }
+.pf-story p { margin: 0 0 16px; font-size: 17px; }
+.pf-story h4 { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--acc); margin: 28px 0 8px; font-weight: 600; }
+.pf-meta { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; color: var(--mute); margin: 6px 0 20px; }
+.pf-quote { border-left: 3px solid var(--acc); margin: 20px 0; padding: 4px 0 4px 18px; color: var(--ink); font-size: 18px; }
+.pf-case { padding: 28px; }
+.pf-case h3 { font-size: 24px; line-height: 1.25; }
+.pf-arc p { margin: 0 0 16px; max-width: 720px; font-size: 17px; }
+.pf-arc b { color: var(--ink); }
+.pf-hero-note { color: var(--mute); max-width: 720px; font-size: 17px; margin: 0 0 16px; }
+@media (max-width: 640px) { .pf-case { padding: 20px; } .pf-case h3 { font-size: 21px; } .pf-story p, .pf-arc p { font-size: 16px; } }
+.pf-table { width: 100%; border-collapse: collapse; margin: 8px 0 16px; font-size: 14px; }
+.pf-table th, .pf-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.pf-table th { color: var(--mute); font-weight: 600; }
+.pf-table-wrap { overflow-x: auto; }
+.pf a { color: var(--acc); }
+
+.pf-role { padding: 22px 26px; }
+.pf-role h3 { font-size: 20px; margin: 0; }
+.pf-role .pf-meta { margin: 4px 0 12px; }
+.pf-role ul.pf-b { margin: 0; padding-left: 18px; }
+.pf-role ul.pf-b li { margin-bottom: 6px; }
+.pf-proj { padding: 18px 24px; }
+.pf-proj h3 { font-size: 17px; margin: 0 0 4px; }
+.pf-proj p { margin: 0; color: var(--ink); }
+.pf-proj .pf-meta { margin: 0 0 8px; }
+</style></head><body><main class="pf">
+<header class="pf-hero"><p class="pf-kicker">Applied AI / customer programs / evaluation</p><h1>Evan Ward</h1>
+<p class="pf-lede">I own the technical side of customer AI programs, from discovery to delivery, with a deep background in model evaluation and human data. New York.</p>
+<p class="pf-hero-note">At Hugo Technologies I own customer AI programs from technical discovery and solution scoping through pricing, close, and the AI operations behind each program. Our largest client is Meta, on its Muse model.</p>
+<ul class="pf-nav"><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#stack">Skills</a></li></ul></header>
+
+<section id="experience"><h2><span>01</span> Experience</h2>
+
+<article class="pf-card pf-role"><h3>AI Capability Expansion and Solutions Manager, Hugo Technologies</h3><p class="pf-meta">2026 - Present</p>
+<ul class="pf-b">
+<li>Own customer AI programs from technical discovery and solution scoping through pricing, close, and the AI operations behind each program, across human data, annotation, evaluation and prompt engineering. Largest client: Meta, on its Muse model.</li>
+<li>Run the AI operations behind each program: data, annotation and evaluation workflows, QA gates and delivery scoping, staffed by a global expert workforce.</li>
+<li>Lead partnership and channel work, including Hugo Technologies' first cloud marketplace listing and technology partner discussions with AI platform companies.</li>
+<li>Build per-deal pricing models with explicit assumptions for hourly, per-project and per-output engagements.</li>
+</ul></article>
+
+<article class="pf-card pf-role"><h3>Expert Project Manager, Mercor</h3><p class="pf-meta">2025 - 2026</p>
+<ul class="pf-b">
+<li>Built RL and evaluation environments for frontier agentic AI: repository inspection, code changes, test runs, trajectory review and reproducible validation.</li>
+<li>Managed calibration, QC and reviewer operations for 200+ technical experts.</li>
+<li>Checked the graders as well as the agents. On front-end tasks the tests produced both false negatives and false positives, and fixing them made the datasets more reliable.</li>
+</ul></article>
+
+<article class="pf-card pf-role"><h3>GenAI Project Coordinator, Meta TBD Labs (via Tundra)</h3><p class="pf-meta">2025 - 2026</p>
+<ul class="pf-b">
+<li>Directed RLHF data quality and model evaluation for Meta's flagship Muse Spark model, within a $100M program, across an 800+ person expert workforce.</li>
+<li>Owned reviewer calibration, rubric design and feedback consistency, and built QC standards for RL evaluation data.</li>
+<li>Found and fixed failures in the feedback signal itself: prompt leakage, brittle exact-match checks, noisy LLM judges and inconsistent expert grading.</li>
+</ul></article>
+
+<article class="pf-card pf-role"><h3>Earlier</h3><p class="pf-meta">2015 - 2025</p>
+<ul class="pf-b">
+<li><b>Umoja Labs</b>, Head of Business Development (2024 - 2025): AI product, partnership and ecosystem strategy; launched UmoAI, which increased user engagement by 180%.</li>
+<li><b>Artium AI</b> (2023): advised CEOs, CTOs and CPOs on product execution and AI-enabled delivery; built an OpenAI and Pinecone assistant in Python and React.</li>
+<li><b>Morpheus Ventures</b> (2021 - 2022): sourcing, diligence, fundraising and portfolio support; managed $600M+ in fund, LP and portfolio data.</li>
+<li><b>Google</b>, Product Manager and Senior Software Engineer (2015 - 2020): Reserve, Cloud and Workspace, and Maps. Daily bookings on Reserve scaled from 50K to 1M+; led a 3-engineer team; built analytics and experimentation frameworks used by 300+ engineers.</li>
+<li><b>Education:</b> Harvard Business School, Master of Business Administration (2024); University of Michigan, Bachelor of Science in Engineering, Computer Science (2015).</li>
+</ul></article>
+</section>
+
+<section id="projects"><h2><span>02</span> Evaluation projects</h2>
+<p class="pf-hero-note">Small, hands-on studies I ran to stay close to the technical work. Each links to code and a full write-up.</p>
+
+<article class="pf-card pf-proj"><h3><a href="https://github.com/evanward1/llm-eval-harness">Evaluation harness for open-weight LLMs</a></h3><p class="pf-meta">Python, llama.cpp, three open-weight models</p>
+<p>How much does a small model's score depend on things that should not matter? Two of three models changed their answer in more than half of the items when only the option order changed.</p></article>
+
+<article class="pf-card pf-proj"><h3><a href="https://github.com/evanward1/llm-judge-bias-study">Human vs. LLM-as-a-judge: agreement and bias</a></h3><p class="pf-meta">MT-Bench human judgments, three small judges</p>
+<p>Only the 1.5B judge was clearly above chance, and its agreement with humans could not be separated from a simple answer-length rule.</p></article>
+
+<article class="pf-card pf-proj"><h3><a href="https://github.com/evanward1/spec-gaming-study">Do small models game a weak grader?</a></h3><p class="pf-meta">Python, llama.cpp, two open-weight models</p>
+<p>No. One hack in 216 clean samples, even under pressure prompts. I report the measurement artifact in the data rather than hide it.</p></article>
+
+<article class="pf-card pf-proj"><h3><a href="https://github.com/evanward1/agent-reliability-bench">Can tiny local models act as reliable agents?</a></h3><p class="pf-meta">24-task tool-calling benchmark, three open-weight models</p>
+<p>The best model completed only half the tasks, and failure modes differed by scale. Prompt wording changed protocol errors a lot but task accuracy little.</p></article>
+
+<article class="pf-card pf-proj"><h3><a href="https://github.com/evanward1/tool-use-lora">Can a small LoRA fine-tune teach a 0.5B model to use tools?</a></h3><p class="pf-meta">Qwen2.5-0.5B-Instruct, 240 synthetic examples, trained on a CPU</p>
+<p>Most of the gap was protocol, not capability: tool use improved sharply, while reasoning errors remained.</p></article>
+</section>
+
+<section id="stack"><h2><span>03</span> Skills</h2><div class="pf-stack"><div><b>Customer programs and partnerships</b><span>Technical discovery, solution scoping, deal ownership and pricing, AI operations, channel and partner work, expert workforce management</span></div><div><b>AI and evaluation</b><span>Rubric design, reviewer calibration, RLHF data operations, RL environments, verifier and reward signal quality, LLM-as-judge</span></div><div><b>Technical</b><span>Python, SQL, TypeScript, JavaScript, Java, Go, C++, OpenAI API, Pinecone, structured outputs</span></div></div></section>
+</main></body></html>
